@@ -10,13 +10,15 @@ body {
 main {
   display: grid;
   place-items: center;
+  width: 100%;
   height: 100dvh;
+  min-height: 0;
   overflow: hidden;
 }
 section {
   position: relative;
-  width: min(100vw, 177.777dvh);
-  aspect-ratio: 16/9;
+  width: 100%;
+  height: 100%;
   background-size: cover;
   container-type: inline-size;
   isolation: isolate;
@@ -430,6 +432,41 @@ aside p {
   #fp button,
   .psi {
     padding: 10px 7px;
+  }
+}
+@media (max-width: 420px) {
+  header,
+  footer {
+    inset-inline: 3%;
+    gap: 2vw;
+  }
+  header {
+    font-size: 3.2cqw;
+  }
+  footer {
+    font-size: 4.5cqw;
+  }
+  .logo {
+    width: 8cqw;
+    font-size: 5.2cqw;
+    line-height: 8cqw;
+  }
+  #fp .top,
+  #fp .bottom {
+    padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right));
+  }
+  #fp .bottom {
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  #fp .top {
+    top: max(10px, env(safe-area-inset-top));
+  }
+  #fp #stick {
+    top: 72%;
+    left: 17%;
+    width: 68px;
+    line-height: 66px;
+    font-size: 28px;
   }
 }
 #fp #scan {
