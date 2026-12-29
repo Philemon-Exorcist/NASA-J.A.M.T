@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JAMT
 
-## Getting Started
+Next.js app shell for the Mars Outpost Junior Astronaut Mission Trainer.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The home page stays lightweight; the simulation is loaded only after choosing **Launch mission**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Routes and game bundle
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/` - mission landing page
+- `/play` - full-screen game view
+- `public/game.html` - preserved standalone game bundle, served at `/game.html`
 
-## Learn More
+The original game is a compiled React/Three.js HTML file. The Next.js app currently hosts it unchanged in an iframe rather than attempting to reconstruct its missing source. The root-level `Mars-Outpost-Hands.html` remains the original copy.
 
-To learn more about Next.js, take a look at the following resources:
+## Follow-up work
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Authentication and durable play-session tracking are not configured yet; they need a chosen identity provider and data store. The wrapper delays loading the game until launch, but does not reduce its 36 MB download or change in-game frame rate. Those optimizations require the game's source and asset pipeline.
