@@ -1,0 +1,290 @@
+.page {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  padding: 0 clamp(1.25rem, 5vw, 5rem);
+  background:
+    radial-gradient(ellipse at 74% 48%, rgb(101 42 23 / 18%), transparent 35%),
+    #11100f;
+  color: #f2eee8;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 5.25rem;
+  border-bottom: 1px solid rgb(242 238 232 / 12%);
+  font-size: 0.69rem;
+  letter-spacing: 0.14em;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.83rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+}
+
+.mark {
+  display: grid;
+  width: 1.65rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #ed7248;
+  color: #ed7248;
+  font-size: 0.8rem;
+}
+
+.topbarLabel {
+  color: #918c86;
+}
+
+.liveStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #d3cec7;
+}
+
+.liveStatus > span {
+  width: 0.42rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #94bd83;
+  box-shadow: 0 0 0.7rem rgb(148 189 131 / 75%);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  min-height: 34rem;
+  grid-template-columns: minmax(18rem, 0.9fr) minmax(20rem, 1.1fr);
+  align-items: center;
+  max-width: 90rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.copy {
+  z-index: 1;
+  padding: 4rem 0 5rem;
+}
+
+.eyebrow,
+.sceneLabel,
+.footer {
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+}
+
+.eyebrow {
+  margin-bottom: 1.45rem;
+  color: #ed8058;
+}
+
+.copy h1 {
+  max-width: 12ch;
+  font-size: clamp(3.35rem, 7.3vw, 6.8rem);
+  font-weight: 500;
+  letter-spacing: -0.075em;
+  line-height: 0.96;
+}
+
+.copy h1 em {
+  color: #ed8058;
+  font-style: normal;
+}
+
+.description {
+  max-width: 28rem;
+  margin-top: 1.6rem;
+  color: #b7b0a7;
+  font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+  line-height: 1.7;
+}
+
+.launchButton {
+  display: inline-flex;
+  min-height: 3.35rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 2rem;
+  padding: 0 1.25rem;
+  background: #ed7248;
+  color: #17110e;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.launchButton:hover {
+  transform: translateY(-2px);
+  background: #ff916a;
+}
+
+.launchButton:focus-visible,
+.wordmark:focus-visible {
+  outline: 2px solid #f2eee8;
+  outline-offset: 4px;
+}
+
+.launchNote {
+  margin-top: 0.8rem;
+  color: #88827b;
+  font-size: 0.76rem;
+}
+
+.planetScene {
+  position: relative;
+  display: grid;
+  min-height: 32rem;
+  place-items: center;
+  isolation: isolate;
+}
+
+.planet {
+  position: relative;
+  width: min(34vw, 27rem);
+  min-width: 17rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 31% 29%, #e8a178 0 4%, transparent 28%),
+    radial-gradient(ellipse at 64% 67%, #8e3f2a 0 13%, transparent 36%),
+    radial-gradient(circle at 38% 36%, #d86f46, #9d482e 53%, #552c25 78%);
+  box-shadow:
+    inset -2.4rem -1.7rem 3.6rem #0a0909,
+    inset 0.8rem 0.4rem 2rem rgb(255 184 137 / 18%),
+    0 0 7rem rgb(197 84 47 / 19%);
+}
+
+.planetShade {
+  position: absolute;
+  inset: -5%;
+  border-radius: 50%;
+  background: repeating-linear-gradient(
+    168deg,
+    transparent 0 1.4rem,
+    rgb(67 31 25 / 13%) 1.5rem 1.85rem,
+    transparent 1.95rem 3rem
+  );
+  transform: rotate(-15deg);
+}
+
+.planetRidge {
+  position: absolute;
+  width: 66%;
+  height: 17%;
+  top: 54%;
+  left: 3%;
+  border: 1px solid rgb(255 190 152 / 25%);
+  border-width: 1px 0 0;
+  border-radius: 50%;
+  transform: rotate(-28deg);
+}
+
+.orbit {
+  position: absolute;
+  z-index: -1;
+  width: min(46vw, 38rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(242 238 232 / 10%);
+  border-radius: 50%;
+}
+
+.orbitTwo {
+  width: min(54vw, 45rem);
+  border-color: rgb(242 238 232 / 6%);
+}
+
+.sceneLabel {
+  position: absolute;
+  right: 3%;
+  bottom: 13%;
+  color: #a9a097;
+}
+
+.footer {
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid rgb(242 238 232 / 12%);
+  color: #88827b;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+}
+
+.footer b {
+  margin-left: 0.35rem;
+  color: #ed8058;
+  font-weight: 600;
+}
+
+.footerRule {
+  width: 2.5rem;
+  height: 1px;
+  background: #625e58;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    min-height: 4.5rem;
+  }
+
+  .topbarLabel {
+    display: none;
+  }
+
+  .hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .copy {
+    padding: 5rem 0 1rem;
+  }
+
+  .copy h1 {
+    font-size: clamp(3.4rem, 13vw, 5.3rem);
+  }
+
+  .planetScene {
+    min-height: 20rem;
+    margin-top: -1rem;
+  }
+
+  .planet {
+    width: min(62vw, 22rem);
+  }
+
+  .orbit {
+    width: min(84vw, 32rem);
+  }
+
+  .orbitTwo {
+    width: min(96vw, 37rem);
+  }
+
+  .sceneLabel {
+    right: 2%;
+    bottom: 8%;
+  }
+
+  .footer {
+    min-height: 4rem;
+    line-height: 1.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launchButton {
+    transition: none;
+  }
+}
