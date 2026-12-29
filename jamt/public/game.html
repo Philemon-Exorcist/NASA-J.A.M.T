@@ -955,7 +955,7 @@ aside p {
     grid-template-rows: auto auto auto 1fr;
     gap: 3px 12px;
     width: min(600px, 100%);
-    padding: 10px 12px;
+    padding: 8px 12px;
   }
   .campaign .box:has(> .gridBtns) > i,
   .campaign .box:has(> .gridBtns) > h2,
@@ -987,6 +987,12 @@ aside p {
     flex: 1 1 0;
     min-width: 0;
     padding-inline: 4px;
+    min-height: 36px;
+    height: 36px;
+  }
+  .campaign .box:has(> .gridBtns) > .gridBtns:last-of-type svg {
+    width: 28px;
+    height: 28px;
   }
   .campaign .box:has(> .gridBtns) > .primary {
     grid-column: 2;
@@ -1002,6 +1008,377 @@ aside p {
     min-height: 32px;
     padding: 5px 7px;
     font-size: 12px;
+  }
+  .campaign .inner:has(> .layout) {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 3px;
+    align-content: stretch;
+  }
+  .campaign .inner:has(> .layout) > h2,
+  .campaign .inner:has(> .layout) > p {
+    display: none;
+  }
+  .campaign .inner:has(> .layout) > .layout {
+    min-height: 0;
+    height: 100%;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 8px;
+  }
+  .campaign .inner:has(> .layout) > .layout > div:first-child {
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    align-content: stretch;
+    gap: 4px;
+  }
+  .campaign .inner:has(> .layout) .feature {
+    min-height: 0;
+    padding: 9px 11px;
+    border-radius: 9px;
+  }
+  .campaign .inner:has(> .layout) .feature h2 {
+    font-size: clamp(15px, 3vh, 19px);
+    margin: 4px 0;
+  }
+  .campaign .inner:has(> .layout) .feature p {
+    margin: 3px 0 5px;
+    font-size: 10px;
+    line-height: 1.16;
+  }
+  .campaign .inner:has(> .layout) .feature button {
+    min-height: 28px;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  .campaign .inner:has(> .layout) .stats {
+    gap: 5px;
+    margin: 0;
+    padding: 4px 7px;
+    border-radius: 8px;
+  }
+  .campaign .inner:has(> .layout) .stats strong {
+    font-size: 14px;
+  }
+  .campaign .inner:has(> .layout) .stats i {
+    font-size: 7px;
+  }
+  .campaign .inner:has(> .layout) .ticks span {
+    height: 4px;
+  }
+  .campaign .inner:has(> .layout) > .layout > div:first-child > p {
+    margin: 0;
+    font-size: 9px;
+    line-height: 1.15;
+  }
+  .campaign .inner:has(> .layout) .list {
+    min-height: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 8px;
+    border-radius: 9px;
+  }
+  .campaign .inner:has(> .layout) .list > i {
+    grid-column: 1 / -1;
+  }
+  .campaign .inner:has(> .layout) .list button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    min-height: 28px;
+    overflow: hidden;
+    padding: 4px 6px;
+    font-size: 10px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .campaign .inner:has(> .layout) .list button span {
+    margin-left: 4px;
+    font-size: 8px;
+  }
+  .campaign.practice .inner,
+  .campaign.brief .inner,
+  .campaign.choose .inner,
+  .campaign.report .inner,
+  .campaign.journal .inner,
+  .campaign.station .inner,
+  .campaign.pass .inner {
+    display: grid;
+    place-items: center;
+  }
+  .campaign.practice .inner > .box,
+  .campaign.brief .inner > .box,
+  .campaign.choose .inner > .box,
+  .campaign.report .inner > .box,
+  .campaign.journal .inner > .box,
+  .campaign.station .inner > .box,
+  .campaign.pass .inner > .box {
+    width: min(760px, 100%);
+    max-height: 100%;
+    margin: 0;
+    padding: 9px 12px;
+    overflow: hidden;
+  }
+  .campaign.practice .inner > .box.list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto repeat(4, minmax(0, 1fr));
+    gap: 3px 6px;
+    align-content: stretch;
+  }
+  .campaign.practice .inner > .box.list > i,
+  .campaign.practice .inner > .box.list > h2,
+  .campaign.practice .inner > .box.list > p {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .campaign.practice .inner > .box.list > p {
+    font-size: 10px;
+    line-height: 1.15;
+  }
+  .campaign.practice .inner > .box.list button {
+    min-height: 26px;
+    overflow: hidden;
+    padding: 4px 6px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .campaign.practice .inner > .box.list button span {
+    margin-left: 4px;
+    font-size: 8px;
+  }
+  .campaign.brief .inner > .box {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+    gap: 3px 10px;
+  }
+  .campaign.brief .inner > .box > i,
+  .campaign.brief .inner > .box > h2 {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .campaign.brief .inner > .box > p {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+  .campaign.brief .inner > .box > .fact {
+    grid-column: 1;
+    margin: 0;
+    padding: 6px 8px;
+  }
+  .campaign.brief .inner > .box > .fact p {
+    margin: 3px 0;
+    font-size: 9px;
+    line-height: 1.15;
+  }
+  .campaign.brief .inner > .box > .actions {
+    grid-column: 2;
+    grid-row: 4 / span 2;
+    align-self: end;
+    gap: 5px;
+  }
+  .campaign.brief .inner > .box > .actions button {
+    min-height: 30px;
+    padding: 5px 7px;
+    font-size: 10px;
+  }
+  .campaign.choose .inner > .box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto auto;
+    gap: 2px 12px;
+  }
+  .campaign.choose .inner > .box > i,
+  .campaign.choose .inner > .box > h2,
+  .campaign.choose .inner > .box > p {
+    grid-column: 1;
+    margin: 0;
+  }
+  .campaign.choose .inner > .box > p {
+    font-size: 10px;
+    line-height: 1.2;
+  }
+  .campaign.choose .inner > .box > .options {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    flex-direction: column;
+    min-height: 0;
+    gap: 5px;
+  }
+  .campaign.choose .inner > .box > .options button {
+    min-height: 0;
+    padding: 7px 9px;
+    text-align: left;
+  }
+  .campaign.choose .inner > .box > .options button strong {
+    font-size: 12px;
+  }
+  .campaign.choose .inner > .box > .options button p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    margin: 3px 0;
+    font-size: 9px;
+    line-height: 1.15;
+  }
+  .campaign.choose .inner > .box > h3 {
+    grid-column: 1;
+    grid-row: 4;
+    margin: 0;
+    font-size: 12px;
+  }
+  .campaign.choose .inner > .box > .stats {
+    grid-column: 1;
+    grid-row: 5;
+    gap: 4px;
+    margin: 0;
+    padding: 4px 6px;
+  }
+  .campaign.choose .inner > .box > .stats strong {
+    font-size: 13px;
+  }
+  .campaign.choose .inner > .box > .stats i {
+    font-size: 7px;
+  }
+  .campaign.choose .inner > .box > .primary {
+    grid-column: 1;
+    grid-row: 6;
+    min-height: 28px;
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+  .campaign.report .inner > .box.wide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+    gap: 3px 10px;
+  }
+  .campaign.report .inner > .box.wide > i {
+    grid-column: 1 / -1;
+  }
+  .campaign.report .inner > .box.wide > h2 {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+    font-size: 17px;
+  }
+  .campaign.report .inner > .box.wide > p {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+  .campaign.report .inner > .box.wide > h3:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 0;
+    font-size: 12px;
+  }
+  .campaign.report .inner > .box.wide > h3:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0;
+    font-size: 12px;
+  }
+  .campaign.report .inner > .box.wide > .stats:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 4;
+    margin: 0;
+    padding: 5px;
+  }
+  .campaign.report .inner > .box.wide > .stats:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 4;
+    margin: 0;
+    padding: 5px;
+  }
+  .campaign.report .inner > .box.wide > .fact {
+    grid-column: 1;
+    grid-row: 5;
+    margin: 0;
+    padding: 5px 8px;
+  }
+  .campaign.report .inner > .box.wide > .actions {
+    grid-column: 2;
+    grid-row: 5;
+    align-self: end;
+    gap: 5px;
+  }
+  .campaign.report .inner > .box.wide > .actions button {
+    min-height: 28px;
+    padding: 4px 7px;
+    font-size: 10px;
+  }
+  .campaign.journal .inner > .box.wide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto repeat(4, minmax(0, 1fr));
+    gap: 4px 7px;
+  }
+  .campaign.journal .inner > .box.wide > i,
+  .campaign.journal .inner > .box.wide > h2,
+  .campaign.journal .inner > .box.wide > p {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .campaign.journal .inner > .box.wide > h2 {
+    font-size: 18px;
+  }
+  .campaign.journal .inner > .box.wide > button {
+    min-height: 26px;
+    overflow: hidden;
+    padding: 4px 7px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .campaign.station .inner > .box {
+    padding: 8px 12px;
+  }
+  .campaign.station .inner > .box > h2,
+  .campaign.pass .inner > .box > h2 {
+    margin: 4px 0;
+    font-size: 18px;
+  }
+  .campaign.station .inner > .box > p,
+  .campaign.pass .inner > .box > p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    margin: 4px 0;
+    font-size: 10px;
+    line-height: 1.15;
+  }
+  .campaign.station .inner > .box > .gridBtns {
+    gap: 4px;
+    margin: 5px 0;
+  }
+  .campaign.station .inner > .box > .gridBtns button {
+    min-width: 28%;
+    min-height: 27px;
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+  .campaign.station .inner > .box > .rover {
+    gap: 4px;
+    max-width: 280px;
+  }
+  .campaign.station .inner > .box > .rover button {
+    min-height: 27px;
+    padding: 2px;
+    font-size: 10px;
+  }
+  .campaign.station .inner > .box > .primary,
+  .campaign.pass .inner > .box > button {
+    min-height: 28px;
+    padding: 4px 8px;
+    font-size: 10px;
   }
   .campaign .hero i:before {
     width: 24px;
@@ -1374,11 +1751,45 @@ aside p {
     padding: 7px 10px;
   }
   .field [data-ui="stick"] {
+    display: block;
     top: auto;
     left: clamp(58px, 8vw, 82px);
     bottom: max(50px, 10vh);
     width: min(108px, 25vh);
     height: min(108px, 25vh);
+    padding: 0;
+    border: 1px solid #abfff08a;
+    border-radius: 50%;
+    background: radial-gradient(circle, #102d35a8 0 49%, #07151d9c 50% 100%);
+    color: transparent;
+    font-size: 0;
+    opacity: 0.86;
+    box-shadow: inset 0 0 0 8px #07151d57, 0 4px 20px #0006;
+    touch-action: none;
+  }
+  .field [data-ui="stick"]::before,
+  .field [data-ui="stick"]::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .field [data-ui="stick"]::before {
+    width: 56%;
+    height: 56%;
+    transform: translate(-50%, -50%);
+    border: 1px solid #a9fff055;
+    box-shadow: 0 0 0 1px #00131688;
+  }
+  .field [data-ui="stick"]::after {
+    width: 40%;
+    height: 40%;
+    transform: translate(calc(-50% + var(--stick-x, 0px)), calc(-50% + var(--stick-y, 0px)));
+    border: 1px solid #c5fff6;
+    background: radial-gradient(circle at 35% 30%, #adfff0, #238f87 48%, #07383e 100%);
+    box-shadow: 0 2px 8px #0009, 0 0 12px #84fff055;
   }
   .field .commands {
     right: max(12px, env(safe-area-inset-right));
