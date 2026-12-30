@@ -1961,6 +1961,7 @@ aside p {
 #account-signin { position: fixed; z-index: 8000; right: max(20px, 4vw); bottom: max(68px, calc(env(safe-area-inset-bottom) + 52px)); display: grid; gap: 10px; width: min(326px, calc(100vw - 32px)); padding: 16px; border: 1px solid #ff955b88; border-radius: 14px; background: linear-gradient(145deg, #101923f2, #07111def); color: #f5ffff; box-shadow: 0 16px 44px #0009; backdrop-filter: blur(12px); font: 14px/1.4 Arial, sans-serif; }
 #account-signin .account-label { margin: 0; color: #ffb184; font: bold 10px monospace; letter-spacing: .16em; text-transform: uppercase; }
 #account-signin .account-actions { display: grid; justify-items: start; gap: 8px; }
+#account-signin .account-actions[hidden] { display: none; }
 #account-signin #google-signin { display: flex; align-items: center; width: 290px; max-width: 100%; min-height: 40px; }
 #account-signin #guest-signin { width: 290px; max-width: 100%; min-height: 40px; padding: 10px 14px; border: 1px solid #ffad79; border-radius: 8px; background: #ff955b; color: #20120d; font: bold 13px Arial, sans-serif; cursor: pointer; }
 #account-signin #guest-signin:hover { background: #ffb184; }
