@@ -2103,7 +2103,7 @@ aside p {
   });
   const hideDemo = () => document.querySelectorAll("button").forEach((button) => {
     const label = (button.innerText || button.getAttribute("aria-label") || "").trim();
-    if (/demo|test every level|test all levels|3d practice/i.test(label)) button.style.display = "none";
+    if (/demo|test every level|test all levels|3d practice|open station panel/i.test(label)) button.style.display = "none";
   });
   new MutationObserver(hideDemo).observe(document.documentElement, { childList: true, subtree: true, characterData: true }); hideDemo();
 })();
