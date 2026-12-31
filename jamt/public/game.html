@@ -2012,6 +2012,53 @@ aside p {
   let autoRotate = true, useFullscreen = true, googleLoading = false, googleReady = false;
   try { autoRotate = localStorage.getItem("jamt-auto-rotate") !== "false"; useFullscreen = localStorage.getItem("jamt-fullscreen") !== "false"; } catch {}
   rotateSetting.checked = autoRotate; fullscreenSetting.checked = useFullscreen;
+  let analyticsReady = false;
+  const pendingAnalyticsEvents = [];
+  const trackAnalyticsEvent = (name, parameters) => {
+    if (analyticsReady) window.gtag("event", name, parameters);
+    else pendingAnalyticsEvents.push([name, parameters]);
+  };
+  fetch("/api/analytics/config", { cache: "no-store" }).then((response) => response.json()).then(({ measurementId }) => {
+    if (typeof measurementId !== "string" || !/^G-[A-Z0-9]+$/.test(measurementId)) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", measurementId, { send_page_view: false });
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+    document.head.appendChild(script);
+    analyticsReady = true;
+    pendingAnalyticsEvents.splice(0).forEach(([name, parameters]) => window.gtag("event", name, parameters));
+  }).catch(() => {});
+  let levelStepObserver;
+  const watchLevelCompletion = () => {
+    const step = document.getElementById("step");
+    if (!step || levelStepObserver) return;
+    let wasComplete = false;
+    const recordCompletion = () => {
+      const complete = step.textContent.trim() === "COMPLETE";
+      if (complete && !wasComplete) {
+        let playMode = "unknown";
+        try {
+          const user = JSON.parse(sessionStorage.getItem("jamt-user") || "null");
+          playMode = user?.type === "google" ? "google" : user?.type === "guest" ? "guest" : "unknown";
+        } catch {}
+        trackAnalyticsEvent("level_complete", { level_id: "sol_01_suit_up", level_name: "Suit-up", play_mode: playMode });
+      }
+      wasComplete = complete;
+    };
+    levelStepObserver = new MutationObserver(recordCompletion);
+    levelStepObserver.observe(step, { childList: true, characterData: true, subtree: true });
+    recordCompletion();
+  };
+  const root = document.getElementById("root");
+  const levelMountObserver = new MutationObserver(() => {
+    watchLevelCompletion();
+    if (levelStepObserver) levelMountObserver.disconnect();
+  });
+  levelMountObserver.observe(root, { childList: true, subtree: true });
+  watchLevelCompletion();
   const enterFullscreen = async () => {
     if (!useFullscreen || document.fullscreenElement) return true;
     const request = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
