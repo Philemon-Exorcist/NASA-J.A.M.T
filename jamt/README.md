@@ -21,4 +21,4 @@ The original game is a compiled React/Three.js HTML file. The Next.js routes rew
 
 ## Follow-up work
 
-Authentication and durable play-session tracking are not configured yet; they need a chosen identity provider and data store. Direct routing removes the extra app-screen delay, but does not reduce the game's 36 MB download or change in-game frame rate. Those optimizations require the game's source and asset pipeline.
+Authentication and durable play-session tracking are not configured yet; they need a chosen identity provider and data store. Large game media is served separately from `public/game-assets` instead of blocking the initial HTML parse as embedded base64. The browser still downloads those assets to render the full simulation, and this does not change in-game frame rate.
