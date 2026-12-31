@@ -1984,13 +1984,43 @@ aside p {
 #display-panel label { display: flex; align-items: center; gap: 9px; padding: 7px 0; cursor: pointer; }
 #display-panel input { accent-color: #8af6e5; }
 #display-panel button { min-height: 38px; padding: 7px 10px; margin: 8px 0 0; }
-#fullscreen-prompt { position: fixed; z-index: 10000; inset: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at center, #17303cf5, #03090efc 76%); color: #f5ffff; font: 16px/1.5 Arial, sans-serif; text-align: center; }
+#fullscreen-prompt {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: grid;
+  align-items: safe center;
+  justify-items: start;
+  overflow: auto;
+  padding: max(20px, env(safe-area-inset-top)) max(6vw, env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom)) max(6vw, env(safe-area-inset-left));
+  background: #04080e;
+  background-image: linear-gradient(90deg, #04080ef2, #04080e99 45%, transparent 72%),
+    url("/game-assets/asset-06.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: #f5ffff;
+  font: 16px/1.5 Arial, sans-serif;
+}
 #fullscreen-prompt[hidden] { display: none; }
-#fullscreen-prompt .fullscreen-card { width: min(440px, 100%); padding: 28px; border: 1px solid #84fff066; border-radius: 18px; background: #09151eef; box-shadow: 0 20px 70px #000a; }
-#fullscreen-prompt h1 { margin: 0 0 12px; color: #8af6e5; font-size: clamp(25px, 6vw, 38px); }
-#fullscreen-prompt p { margin: 0 0 20px; color: #c1d3da; }
-#fullscreen-start { min-height: 48px; padding: 12px 20px; border: 0; border-radius: 9px; background: #8af6e5; color: #07151b; font: bold 15px Arial, sans-serif; cursor: pointer; }
-#fullscreen-skip { display: block; margin: 14px auto 0; border: 0; background: transparent; color: #c1d3da; text-decoration: underline; cursor: pointer; }
+#fullscreen-prompt .fullscreen-card { width: min(390px, 100%); }
+#fullscreen-prompt h1 { margin: 0 0 12px; color: #f6f6f3; font: clamp(26px, 5vw, 44px)/1.05 Orbit, Arial, sans-serif; }
+#fullscreen-prompt p { margin: 0 0 20px; color: #e0e6eb; }
+#fullscreen-start { min-height: 48px; padding: 12px 20px; border: 0; border-radius: 9px; background: #ff955b; color: #20120d; font: bold 15px Arial, sans-serif; cursor: pointer; }
+#fullscreen-skip { display: block; min-height: 44px; margin: 6px 0 0; padding: 6px 0; border: 0; background: transparent; color: #e0e6eb; text-decoration: underline; cursor: pointer; }
+@media (max-aspect-ratio: 4/5) {
+  #fullscreen-prompt {
+    align-items: safe end;
+    justify-items: center;
+    text-align: center;
+    background-image: linear-gradient(0deg, #04080e 30%, transparent 76%),
+      url("/game-assets/asset-06.png");
+    background-position: center, 84% top;
+    background-size: cover, auto 74%;
+  }
+  #fullscreen-skip { margin-inline: auto; }
+}
 @media (max-width: 700px) { #account-signin { right: 16px; bottom: max(56px, calc(env(safe-area-inset-bottom) + 42px)); width: min(326px, calc(100vw - 32px)); padding: 13px; } }
 @media (orientation: landscape) and (max-height: 520px) { #account-signin { right: 14px; bottom: max(42px, calc(env(safe-area-inset-bottom) + 36px)); padding: 10px 12px; gap: 7px; } }
 </style><div id="root"></div>
@@ -2164,6 +2194,7 @@ aside p {
   };
   const placeDisplayButton = () => {
     const displayButton = document.getElementById("display-settings");
+    if (!displayButton) return;
     const settingsButton = [...document.querySelectorAll("#root .campaign .nav .tools button")].find((button) => /settings/i.test(button.textContent || ""));
     if (settingsButton) {
       if (settingsButton.parentElement !== displayButton.parentElement) settingsButton.after(displayButton);
