@@ -1979,6 +1979,7 @@ aside p {
 #account-signin #sign-out { min-height: 38px; padding: 8px 12px; border: 1px solid #ffad79; border-radius: 7px; background: #ff955b; color: #20120d; font: bold 13px Arial, sans-serif; cursor: pointer; }
 #account-signin #sign-out:hover { background: #ffb184; }
 #display-settings { position: fixed; z-index: 9000; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); margin: 0; padding: 8px 11px; font-size: 12px; }
+#display-settings.inline-with-settings { position: static; z-index: auto; }
 #display-panel { position: fixed; z-index: 9001; top: max(48px, calc(env(safe-area-inset-top) + 38px)); right: max(10px, env(safe-area-inset-right)); width: min(290px, calc(100vw - 20px)); padding: 16px; border: 1px solid #84fff066; border-radius: 12px; background: #07191ff2; color: white; font: 14px/1.45 Arial, sans-serif; box-shadow: 0 12px 40px #0009; }
 #display-panel label { display: flex; align-items: center; gap: 9px; padding: 7px 0; cursor: pointer; }
 #display-panel input { accent-color: #8af6e5; }
@@ -2161,11 +2162,23 @@ aside p {
       accountMessage.textContent = "Sign in to link your pilot profile.";
     } catch { googleLoading = false; accountMessage.textContent = "Google sign-in could not load. Check your connection and allowed site origin."; }
   };
+  const placeDisplayButton = () => {
+    const displayButton = document.getElementById("display-settings");
+    const settingsButton = [...document.querySelectorAll("#root .campaign .nav .tools button")].find((button) => /settings/i.test(button.textContent || ""));
+    if (settingsButton) {
+      if (settingsButton.parentElement !== displayButton.parentElement) settingsButton.after(displayButton);
+      displayButton.classList.add("inline-with-settings");
+    } else {
+      if (!document.body.contains(displayButton)) document.body.appendChild(displayButton);
+      displayButton.classList.remove("inline-with-settings");
+    }
+  };
   const mountAccountWidget = () => {
     const campaign = document.querySelector("#root .campaign");
     const homeVisible = campaign?.classList.contains("splash") || campaign?.classList.contains("title");
     accountWidget.hidden = !homeVisible;
     startGoogleSignIn();
+    placeDisplayButton();
   };
   new MutationObserver(mountAccountWidget).observe(document.getElementById("root"), { childList: true, subtree: true });
   mountAccountWidget();
@@ -6155,3 +6168,4 @@ use-sync-external-store/cjs/use-sync-external-store-shim/with-selector.productio
   *)
 */
 </script>
+<script src="/touch-hud.js" defer></script>
