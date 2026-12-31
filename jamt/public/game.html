@@ -1983,9 +1983,19 @@ aside p {
 #display-panel label { display: flex; align-items: center; gap: 9px; padding: 7px 0; cursor: pointer; }
 #display-panel input { accent-color: #8af6e5; }
 #display-panel button { min-height: 38px; padding: 7px 10px; margin: 8px 0 0; }
+#fullscreen-prompt { position: fixed; z-index: 10000; inset: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at center, #17303cf5, #03090efc 76%); color: #f5ffff; font: 16px/1.5 Arial, sans-serif; text-align: center; }
+#fullscreen-prompt[hidden] { display: none; }
+#fullscreen-prompt .fullscreen-card { width: min(440px, 100%); padding: 28px; border: 1px solid #84fff066; border-radius: 18px; background: #09151eef; box-shadow: 0 20px 70px #000a; }
+#fullscreen-prompt h1 { margin: 0 0 12px; color: #8af6e5; font-size: clamp(25px, 6vw, 38px); }
+#fullscreen-prompt p { margin: 0 0 20px; color: #c1d3da; }
+#fullscreen-start { min-height: 48px; padding: 12px 20px; border: 0; border-radius: 9px; background: #8af6e5; color: #07151b; font: bold 15px Arial, sans-serif; cursor: pointer; }
+#fullscreen-skip { display: block; margin: 14px auto 0; border: 0; background: transparent; color: #c1d3da; text-decoration: underline; cursor: pointer; }
 @media (max-width: 700px) { #account-signin { right: 16px; bottom: max(56px, calc(env(safe-area-inset-bottom) + 42px)); width: min(326px, calc(100vw - 32px)); padding: 13px; } }
 @media (orientation: landscape) and (max-height: 520px) { #account-signin { right: 14px; bottom: max(42px, calc(env(safe-area-inset-bottom) + 36px)); padding: 10px 12px; gap: 7px; } }
 </style><div id="root"></div>
+<div id="fullscreen-prompt" role="dialog" aria-modal="true" aria-labelledby="fullscreen-title">
+  <div class="fullscreen-card"><h1 id="fullscreen-title">Ready for your mission?</h1><p id="fullscreen-instructions">Tap below to enter fullscreen and start the game.</p><button id="fullscreen-start" type="button">Enter fullscreen</button><button id="fullscreen-skip" type="button">Continue without fullscreen</button></div>
+</div>
 <div id="account-signin" hidden>
   <p class="account-label">Mission profile</p>
   <div class="account-actions"><div id="google-signin" aria-label="Continue with Google"></div><button id="guest-signin" type="button">Play as guest</button></div>
@@ -2008,7 +2018,30 @@ aside p {
     if (!request) return false;
     try { await request.call(document.documentElement); return true; } catch { return false; }
   };
-  document.addEventListener("pointerdown", () => { if (useFullscreen) enterFullscreen(); }, { once: true, capture: true });
+  const fullscreenPrompt = document.getElementById("fullscreen-prompt");
+  const mobileDevice = matchMedia("(max-width: 700px)");
+  const refreshFullscreenPrompt = () => {
+    const mobile = mobileDevice.matches;
+    document.getElementById("fullscreen-title").textContent = mobile ? "Turn your phone sideways" : "Ready for your mission?";
+    document.getElementById("fullscreen-instructions").textContent = mobile
+      ? "Enable auto-rotate on your phone, then turn it to landscape. Tap below to lock landscape and enter fullscreen."
+      : "Tap below to start the game in fullscreen.";
+    document.getElementById("fullscreen-start").textContent = mobile ? "Enable landscape & fullscreen" : "Start in fullscreen";
+  };
+  refreshFullscreenPrompt();
+  mobileDevice.addEventListener?.("change", refreshFullscreenPrompt);
+  document.getElementById("fullscreen-start").addEventListener("click", async () => {
+    useFullscreen = true;
+    try { localStorage.setItem("jamt-fullscreen", "true"); } catch {}
+    const entered = await enterFullscreen();
+    if (mobileDevice.matches && entered) {
+      try { await screen.orientation?.lock?.("landscape"); } catch {}
+    }
+    if (!mobileDevice.matches || entered || document.fullscreenElement) fullscreenPrompt.hidden = true;
+    else document.getElementById("fullscreen-instructions").textContent = "Your browser blocked fullscreen. Rotate your phone to landscape, or continue without fullscreen.";
+  });
+  document.getElementById("fullscreen-skip").addEventListener("click", () => { fullscreenPrompt.hidden = true; });
+  document.addEventListener("fullscreenchange", () => { if (document.fullscreenElement) fullscreenPrompt.hidden = true; });
   const setRotation = async (enabled, gesture = false) => {
     autoRotate = enabled; rotateSetting.checked = enabled;
     try { localStorage.setItem("jamt-auto-rotate", String(enabled)); } catch {}
